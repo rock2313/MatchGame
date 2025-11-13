@@ -1,0 +1,72 @@
+@model GameViewModel
+@{
+    ViewData["Title"] = $"Play - {Model.Difficulty} Mode";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="game-header text-center mb-4">
+                <h2>
+                    <span class="badge bg-primary">@Model.Difficulty</span>
+                    <span class="ms-3">Time: <span id="timer">0.0s</span></span>
+                    <span class="ms-3">Moves: <span id="moves">0</span></span>
+                    <span class="ms-3">Matches: <span id="matches">0</span>/<span id="total-matches">@Model.TotalMatches</span></span>
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-auto">
+            <div class="game-grid grid-size-@Model.GridSize" id="game-grid">
+                @foreach (var card in Model.Cards.OrderBy(c => c.Position))
+                {
+                    <div class="card-item" data-card-id="@card.Id" data-pair-id="@card.PairId" data-symbol="@card.Symbol">
+                        <div class="card-inner">
+                            <div class="card-front">?</div>
+                            <div class="card-back">@card.Symbol</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <a asp-action="Index" class="btn btn-secondary">New Game</a>
+        </div>
+    </div>
+</div>
+
+<!-- Victory Modal -->
+<div class="modal fade" id="victoryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">🎉 Congratulations!</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <h3>You Won!</h3>
+                <p class="lead">
+                    Time: <strong id="final-time"></strong><br>
+                    Moves: <strong id="final-moves"></strong><br>
+                    Score: <strong id="final-score"></strong>
+                </p>
+            </div>
+            <div class="modal-footer">
+                <a asp-action="Index" class="btn btn-primary">Play Again</a>
+                <a asp-controller="Leaderboard" asp-action="Index" class="btn btn-outline-primary">View Leaderboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const gameSessionId = @Model.GameSessionId;
+    </script>
+    <script src="~/js/game.js"></script>
+}

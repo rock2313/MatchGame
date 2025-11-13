@@ -1,0 +1,92 @@
+@model GameStatistics
+@{
+    ViewData["Title"] = "My Statistics";
+}
+
+<div class="container">
+    <h1 class="mb-4">Your Game Statistics</h1>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Total Games</h5>
+                    <h2 class="display-4 text-primary">@Model.TotalGames</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Completed</h5>
+                    <h2 class="display-4 text-success">@Model.CompletedGames</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Win Rate</h5>
+                    <h2 class="display-4 text-info">@Model.WinRate.ToString("F1")%</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Best Time</h5>
+                    <h2 class="display-4 text-warning">@Model.BestTime.ToString("F1")s</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Average Performance</h5>
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <td>Average Time</td>
+                                <td><strong>@Model.AverageTime.ToString("F1")s</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Average Moves</td>
+                                <td><strong>@Model.AverageMoves.ToString("F1")</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Total Moves</td>
+                                <td><strong>@Model.TotalMoves</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Games by Difficulty</h5>
+                    <table class="table">
+                        <tbody>
+                            @foreach (var difficulty in Enum.GetValues<DifficultyLevel>())
+                            {
+                                var count = Model.GamesByDifficulty.ContainsKey(difficulty) ? Model.GamesByDifficulty[difficulty] : 0;
+                                <tr>
+                                    <td>@difficulty</td>
+                                    <td><strong>@count</strong></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 text-center">
+        <a asp-action="Index" class="btn btn-primary btn-lg">Play New Game</a>
+    </div>
+</div>
