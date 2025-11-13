@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "New Game";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1 class="text-center mb-4">Start a New Game</h1>
+
+            <div class="card shadow">
+                <div class="card-body">
+                    <h3 class="card-title text-center mb-4">Choose Your Difficulty</h3>
+
+                    <form asp-action="StartGame" method="post">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <button type="submit" name="difficulty" value="1" class="btn btn-outline-success btn-lg w-100 p-4">
+                                    <h4>🟢 Easy</h4>
+                                    <p class="mb-0">4x4 Grid - 8 Pairs</p>
+                                    <small>Perfect for beginners</small>
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <button type="submit" name="difficulty" value="2" class="btn btn-outline-warning btn-lg w-100 p-4">
+                                    <h4>🟡 Medium</h4>
+                                    <p class="mb-0">6x6 Grid - 18 Pairs</p>
+                                    <small>A good challenge</small>
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <button type="submit" name="difficulty" value="3" class="btn btn-outline-danger btn-lg w-100 p-4">
+                                    <h4>🔴 Hard</h4>
+                                    <p class="mb-0">8x8 Grid - 32 Pairs</p>
+                                    <small>For experienced players</small>
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <button type="submit" name="difficulty" value="4" class="btn btn-outline-dark btn-lg w-100 p-4">
+                                    <h4>⚫ Expert</h4>
+                                    <p class="mb-0">10x10 Grid - 50 Pairs</p>
+                                    <small>Ultimate challenge</small>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

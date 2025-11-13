@@ -1,0 +1,222 @@
+/* Global Styles */
+:root {
+    --primary-color: #0d6efd;
+    --success-color: #198754;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --card-size: 80px;
+    --card-size-medium: 60px;
+    --card-size-hard: 50px;
+    --card-size-expert: 40px;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-attachment: fixed;
+}
+
+.container, .container-fluid {
+    flex: 1;
+}
+
+.footer {
+    padding: 1rem 0;
+    background-color: rgba(255, 255, 255, 0.9);
+    margin-top: auto;
+}
+
+/* Cards and Hover Effects */
+.hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Game Grid Styles */
+.game-grid {
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.grid-size-4 {
+    grid-template-columns: repeat(4, var(--card-size));
+    grid-template-rows: repeat(4, var(--card-size));
+}
+
+.grid-size-6 {
+    grid-template-columns: repeat(6, var(--card-size-medium));
+    grid-template-rows: repeat(6, var(--card-size-medium));
+}
+
+.grid-size-8 {
+    grid-template-columns: repeat(8, var(--card-size-hard));
+    grid-template-rows: repeat(8, var(--card-size-hard));
+}
+
+.grid-size-10 {
+    grid-template-columns: repeat(10, var(--card-size-expert));
+    grid-template-rows: repeat(10, var(--card-size-expert));
+}
+
+/* Card Item Styles */
+.card-item {
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card-item.revealed .card-inner,
+.card-item.matched .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card-front {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: bold;
+}
+
+.card-back {
+    background: white;
+    transform: rotateY(180deg);
+}
+
+.card-item.matched .card-inner {
+    opacity: 0.5;
+}
+
+.card-item:hover:not(.matched) .card-front {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Responsive card sizes */
+@media (max-width: 768px) {
+    :root {
+        --card-size: 60px;
+        --card-size-medium: 45px;
+        --card-size-hard: 35px;
+        --card-size-expert: 30px;
+    }
+
+    .card-front,
+    .card-back {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    :root {
+        --card-size: 50px;
+        --card-size-medium: 40px;
+        --card-size-hard: 30px;
+        --card-size-expert: 25px;
+    }
+
+    .card-front,
+    .card-back {
+        font-size: 1.2rem;
+    }
+
+    .game-grid {
+        gap: 5px;
+        padding: 10px;
+    }
+}
+
+/* Game Header Styles */
+.game-header {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.game-header h2 {
+    margin: 0;
+}
+
+/* Button Styles */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Modal Styles */
+.modal-content {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* Table Styles */
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeIn 0.5s ease;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* Loading Spinner */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.15em;
+}
+
+/* Utility Classes */
+.text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.bg-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}

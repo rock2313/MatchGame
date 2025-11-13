@@ -1,0 +1,83 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to MatchGame!</h1>
+    <p class="lead">Test your memory and find all the matching pairs!</p>
+
+    <div class="row mt-5">
+        <div class="col-md-6 offset-md-3">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h3 class="card-title">How to Play</h3>
+                    <ul class="list-unstyled text-start mt-4">
+                        <li class="mb-2">🎯 Click on cards to reveal them</li>
+                        <li class="mb-2">🧠 Remember where each symbol is</li>
+                        <li class="mb-2">✨ Match all pairs as fast as you can</li>
+                        <li class="mb-2">🏆 Compete on the leaderboard</li>
+                        <li class="mb-2">📊 Track your statistics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-8 offset-md-2">
+            <h3 class="mb-4">Choose Your Challenge</h3>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-sm hover-card">
+                        <div class="card-body text-center">
+                            <h4 class="card-title">Easy</h4>
+                            <p class="card-text">4x4 Grid<br/>8 Pairs</p>
+                            <span class="badge bg-success">Beginner</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-sm hover-card">
+                        <div class="card-body text-center">
+                            <h4 class="card-title">Medium</h4>
+                            <p class="card-text">6x6 Grid<br/>18 Pairs</p>
+                            <span class="badge bg-warning">Intermediate</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-sm hover-card">
+                        <div class="card-body text-center">
+                            <h4 class="card-title">Hard</h4>
+                            <p class="card-text">8x8 Grid<br/>32 Pairs</p>
+                            <span class="badge bg-danger">Advanced</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-sm hover-card">
+                        <div class="card-body text-center">
+                            <h4 class="card-title">Expert</h4>
+                            <p class="card-text">10x10 Grid<br/>50 Pairs</p>
+                            <span class="badge bg-dark">Master</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="mt-5">
+            <a asp-controller="Game" asp-action="Index" class="btn btn-primary btn-lg">Start Playing Now!</a>
+        </div>
+    }
+    else
+    {
+        <div class="mt-5">
+            <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg me-2">Register to Play</a>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-lg">Login</a>
+        </div>
+    }
+</div>

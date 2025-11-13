@@ -1,0 +1,49 @@
+@model ApplicationUser
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h2 class="text-center mb-4">Your Profile</h2>
+
+                    <table class="table">
+                        <tbody>
+                            <tr>
+                                <td><strong>Display Name:</strong></td>
+                                <td>@Model.DisplayName</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Email:</strong></td>
+                                <td>@Model.Email</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Member Since:</strong></td>
+                                <td>@Model.RegisteredDate.ToString("MMMM dd, yyyy")</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Games Played:</strong></td>
+                                <td>@Model.GamesPlayed</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Games Won:</strong></td>
+                                <td>@Model.GamesWon</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Best Time:</strong></td>
+                                <td>@(Model.BestTime > 0 ? Model.BestTime.ToString("F1") + "s" : "N/A")</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="text-center mt-4">
+                        <a asp-controller="Game" asp-action="Statistics" class="btn btn-primary">View Full Statistics</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

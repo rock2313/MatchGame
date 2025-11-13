@@ -1,0 +1,76 @@
+@model LeaderboardViewModel
+@{
+    ViewData["Title"] = "Leaderboard";
+}
+
+<div class="container">
+    <h1 class="mb-4">🏆 Leaderboard</h1>
+
+    <div class="mb-4">
+        <div class="btn-group" role="group">
+            <a asp-action="Index" class="btn @(Model.FilterByDifficulty == null ? "btn-primary" : "btn-outline-primary")">All</a>
+            <a asp-action="Index" asp-route-difficulty="1" class="btn @(Model.FilterByDifficulty == DifficultyLevel.Easy ? "btn-primary" : "btn-outline-primary")">Easy</a>
+            <a asp-action="Index" asp-route-difficulty="2" class="btn @(Model.FilterByDifficulty == DifficultyLevel.Medium ? "btn-primary" : "btn-outline-primary")">Medium</a>
+            <a asp-action="Index" asp-route-difficulty="3" class="btn @(Model.FilterByDifficulty == DifficultyLevel.Hard ? "btn-primary" : "btn-outline-primary")">Hard</a>
+            <a asp-action="Index" asp-route-difficulty="4" class="btn @(Model.FilterByDifficulty == DifficultyLevel.Expert ? "btn-primary" : "btn-outline-primary")">Expert</a>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+            @if (Model.Entries.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Player</th>
+                                <th>Difficulty</th>
+                                <th>Score</th>
+                                <th>Time</th>
+                                <th>Moves</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var entry in Model.Entries)
+                            {
+                                <tr>
+                                    <td>
+                                        @if (entry.Rank == 1)
+                                        {
+                                            <span class="badge bg-warning text-dark">🥇 @entry.Rank</span>
+                                        }
+                                        else if (entry.Rank == 2)
+                                        {
+                                            <span class="badge bg-secondary">🥈 @entry.Rank</span>
+                                        }
+                                        else if (entry.Rank == 3)
+                                        {
+                                            <span class="badge bg-warning">🥉 @entry.Rank</span>
+                                        }
+                                        else
+                                        {
+                                            <span>@entry.Rank</span>
+                                        }
+                                    </td>
+                                    <td><strong>@entry.DisplayName</strong></td>
+                                    <td><span class="badge bg-info">@entry.Difficulty</span></td>
+                                    <td><strong>@entry.Score</strong></td>
+                                    <td>@entry.BestTime.ToString("F1")s</td>
+                                    <td>@entry.Moves</td>
+                                    <td>@entry.AchievedDate.ToString("MM/dd/yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-center text-muted">No entries yet. Be the first to set a record!</p>
+            }
+        </div>
+    </div>
+</div>
